@@ -5,12 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Jeremy Forge — Visual Designer & Tech Enthusiast. Forging innovative solutions through graphic design, brand identity, UI/UX and web design.">
+  <meta name="description" content="Jeremy Forge — Visual Designer & Tech Enthusiast. Forging innovative solutions through social media design, flyers, brochures, branding and UI/UX design.">
   <meta name="theme-color" content="#F7F7F5">
 
   <meta property="og:title" content="Jeremy Forge — Visual Designer & Tech Enthusiast">
-  <meta property="og:description" content="Thoughtful visual experiences, meaningful brand identities and digital interfaces.">
+  <meta property="og:description" content="Thoughtful visual experiences, meaningful brand identities and interface designs.">
   <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/png" href="images/Logo.png">
 
   <title>Jeremy Forge — Visual Designer & Tech Enthusiast</title>
 
@@ -19,21 +21,23 @@
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="script.js" defer></script>
 </head>
 
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
 
-      <a class="brand" href="#home" aria-label="Jeremy Forge home">
-        <img src="images/Logo.png" alt="Jeremy Forge logo" class="brand-logo">
+      <a class="brand" href="#home">
+        <img src="images/Logo.png" alt="" class="brand-logo">
         <span class="brand-name">JEREMY <span>FORGE.</span></span>
       </a>
 
-      <button class="menu-toggle"
+      <button type="button" class="menu-toggle"
         aria-label="Toggle navigation"
         aria-expanded="false"
         aria-controls="primary-navigation">
@@ -43,27 +47,25 @@
 
       <ul class="nav-links" id="primary-navigation">
         <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
-      <a class="nav-cta" href="#contact">LET'S TALK <span>↗</span></a>
+      <a class="nav-cta" href="#contact">LET'S TALK <span aria-hidden="true">↗</span></a>
 
     </nav>
   </header>
 
 
-  <main>
+  <main id="main">
 
     <!-- HERO -->
     <section class="hero wrap" id="home">
 
       <div class="hero-copy">
 
-        <div class="availability">
-          <i></i>
-          OPEN TO SELECT OPPORTUNITIES
-        </div>
+    
 
         <p class="eyebrow">VISUAL DESIGNER &amp; TECH ENTHUSIAST</p>
 
@@ -75,16 +77,16 @@
         <p class="hero-desc">
           I'm Jeremiah — the creative mind behind Jeremy Forge.
           I build thoughtful visual experiences, meaningful brand
-          identities and digital interfaces that bring ideas to life.
+          identities and interface designs that bring ideas to life.
         </p>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="#services">
-            EXPLORE MY SERVICES <span>↘</span>
+            EXPLORE MY SERVICES <span aria-hidden="true">↘</span>
           </a>
 
           <a class="btn btn-secondary" href="#contact">
-            GET IN TOUCH <span>↗</span>
+            GET IN TOUCH <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -96,7 +98,7 @@
 
 
       <!-- INTERACTIVE LOGO ARTWORK -->
-      <div class="hero-art" id="hero-art">
+      <div class="hero-art" id="hero-art" aria-hidden="true">
 
         <div class="art-glow"></div>
         <div class="art-grid"></div>
@@ -113,14 +115,9 @@
 
           <img
             src="images/Logo.png"
-            alt="Jeremy Forge brand logo"
+            alt=""
             class="interactive-logo"
           >
-        </div>
-
-        <div class="hero-art-caption">
-          <span>JF / 001</span>
-          <span>FORGING INNOVATIVE SOLUTIONS</span>
         </div>
 
         <span class="art-label">
@@ -134,12 +131,21 @@
 
     <!-- MARQUEE -->
     <div class="marquee">
-      <div class="marquee-track wrap">
-        <span>BRAND IDENTITY</span><span>✳</span>
-        <span>GRAPHIC DESIGN</span><span>✳</span>
-        <span>UI / UX DESIGN</span><span>✳</span>
-        <span>WEB DESIGN</span><span>✳</span>
-        <span>CREATIVE THINKING</span>
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>SOCIAL MEDIA DESIGN</span><span>✳</span>
+          <span>FLYER DESIGN</span><span>✳</span>
+          <span>BROCHURE DESIGN</span><span>✳</span>
+          <span>BRANDING</span><span>✳</span>
+          <span>UI / UX DESIGN</span><span>✳</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>SOCIAL MEDIA DESIGN</span><span>✳</span>
+          <span>FLYER DESIGN</span><span>✳</span>
+          <span>BROCHURE DESIGN</span><span>✳</span>
+          <span>BRANDING</span><span>✳</span>
+          <span>UI / UX DESIGN</span><span>✳</span>
+        </div>
       </div>
     </div>
 
@@ -166,67 +172,81 @@
         <article class="service reveal">
           <div class="service-top">
             <span>01 / SERVICE</span>
-            <span class="service-icon">✳</span>
+            <span class="service-icon" aria-hidden="true">✳</span>
           </div>
-          <h3>Graphic Design</h3>
+          <h3>Social Media Design</h3>
           <p>
-            Clear, engaging visual communication for campaigns,
-            social media, promotional materials and more.
+            Eye-catching posts and campaign graphics that help your message stand out and stay consistent.
           </p>
-          <a class="service-link" href="services/graphic-design.html">
-            EXPLORE PROJECTS <span>↗</span>
+          <a class="service-link" href="https://www.behance.net/jeremyforge/services" target="_blank" rel="noopener">
+            VIEW SERVICE <span aria-hidden="true">↗</span>
           </a>
         </article>
-
 
         <article class="service reveal">
           <div class="service-top">
             <span>02 / SERVICE</span>
-            <span class="service-icon">✳</span>
+            <span class="service-icon" aria-hidden="true">✳</span>
           </div>
-          <h3>Brand Identity</h3>
+          <h3>Flyer &amp; Brochure Design</h3>
           <p>
-            Distinctive visual systems that help brands communicate
-            their personality with clarity and consistency.
+            Clear, well-organised flyers, brochures and promotional materials for events, products and businesses.
           </p>
-          <a class="service-link" href="services/brand-identity.html">
-            EXPLORE PROJECTS <span>↗</span>
+          <a class="service-link" href="https://www.behance.net/jeremyforge/services" target="_blank" rel="noopener">
+            VIEW SERVICE <span aria-hidden="true">↗</span>
           </a>
         </article>
-
 
         <article class="service reveal">
           <div class="service-top">
             <span>03 / SERVICE</span>
-            <span class="service-icon">✳</span>
+            <span class="service-icon" aria-hidden="true">✳</span>
           </div>
-          <h3>UI / UX Design</h3>
+          <h3>Brand Identity</h3>
           <p>
-            Thoughtful interface concepts focused on clarity,
-            usability and purposeful digital experiences.
+            Distinctive visual systems that help brands communicate their personality with clarity and consistency.
           </p>
-          <a class="service-link" href="services/ui-ux-design.html">
-            EXPLORE PROJECTS <span>↗</span>
+          <a class="service-link" href="https://www.behance.net/jeremyforge/services" target="_blank" rel="noopener">
+            VIEW SERVICE <span aria-hidden="true">↗</span>
           </a>
         </article>
-
 
         <article class="service reveal">
           <div class="service-top">
             <span>04 / SERVICE</span>
-            <span class="service-icon">✳</span>
+            <span class="service-icon" aria-hidden="true">✳</span>
           </div>
-          <h3>Web Design</h3>
+          <h3>UI / UX Design</h3>
           <p>
-            Modern, responsive website experiences that bring
-            content, identity and function together.
+            Thoughtful interface concepts focused on clarity, usability and purposeful digital experiences.
           </p>
-          <a class="service-link" href="services/web-design.html">
-            EXPLORE PROJECTS <span>↗</span>
+          <a class="service-link" href="https://www.behance.net/jeremyforge/services" target="_blank" rel="noopener">
+            VIEW SERVICE <span aria-hidden="true">↗</span>
           </a>
         </article>
 
       </div>
+
+    </section>
+
+
+    <!-- WORK -->
+    <section class="content-section wrap" id="work">
+
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">MY PROJECTS</p>
+          <h2>Work I've done<br><em>so far.</em></h2>
+        </div>
+
+        <p class="section-intro">
+          Browse my design projects on Behance.
+        </p>
+      </div>
+
+      <a class="btn btn-primary reveal" href="https://www.behance.net/jeremyforge/projects" target="_blank" rel="noopener">
+        VIEW MY PROJECTS <span aria-hidden="true">↗</span>
+      </a>
 
     </section>
 
@@ -247,7 +267,7 @@
         <div class="about-stamp reveal">
           <div class="stamp-orbit"></div>
           <div class="stamp-inner">
-            <img src="images/Logo.png" alt="Jeremy Forge logo">
+            <img src="images/Logo.png" alt="">
           </div>
           <span>FORGING IDEAS</span>
         </div>
@@ -262,8 +282,8 @@
 
           <p>
             I'm Jeremiah, a visual designer and tech enthusiast
-            building my craft across graphic design, brand identity,
-            UI/UX and web design. I enjoy exploring how visual
+            building my craft across graphic design, branding
+            and UI/UX design. I enjoy exploring how visual
             communication and technology can work together to
             solve problems.
           </p>
@@ -323,8 +343,8 @@
           to explore? I'd love to hear from you.
         </p>
 
-        <a class="btn contact-btn" href="mailto:hello@jeremyforge.com">
-          START A CONVERSATION <span>↗</span>
+        <a class="btn contact-btn" href="mailto:jeremyforge67@gmail.com">
+          START A CONVERSATION <span aria-hidden="true">↗</span>
         </a>
 
       </div>
@@ -343,9 +363,9 @@
       </span>
 
       <div class="footer-links">
-        <a href="#" aria-label="LinkedIn profile">LINKEDIN ↗</a>
-        <a href="#" aria-label="Behance profile">BEHANCE ↗</a>
-        <a href="#" aria-label="Instagram profile">INSTAGRAM ↗</a>
+        <a href="https://www.linkedin.com/in/jeremiah-ogodogu-5b9b58345/" target="_blank" rel="noopener" aria-label="LinkedIn profile">LINKEDIN ↗</a>
+        <a href="https://www.behance.net/jeremyforge" target="_blank" rel="noopener" aria-label="Behance profile">BEHANCE ↗</a>
+        <a href="https://www.instagram.com/jeremy_forge67/" target="_blank" rel="noopener" aria-label="Instagram profile">INSTAGRAM ↗</a>
       </div>
 
       <span>FORGING INNOVATIVE SOLUTIONS.</span>

@@ -4,6 +4,12 @@
 // =========================================
 
 
+// Lets the CSS hide .reveal elements only when this script is running
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+}
+
+
 // FOOTER YEAR
 
 const yearElement = document.getElementById("year");
@@ -52,8 +58,9 @@ if (menuToggle && navLinks) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
       closeMenu();
+      menuToggle.focus();
     }
   });
 
@@ -94,12 +101,6 @@ if ("IntersectionObserver" in window) {
     revealObserver.observe(element);
   });
 
-} else {
-
-  revealElements.forEach((element) => {
-    element.classList.add("visible");
-  });
-
 }
 
 
@@ -109,8 +110,9 @@ const heroArt = document.querySelector("#hero-art");
 const logoStage = document.querySelector(".hero-logo-stage");
 
 const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (heroArt && logoStage && supportsHover.matches) {
+if (heroArt && logoStage && supportsHover.matches && !reducedMotion.matches) {
 
   heroArt.addEventListener("mousemove", (event) => {
 
@@ -138,15 +140,6 @@ if (heroArt && logoStage && supportsHover.matches) {
   });
 
 }
-
-
-// SERVICE CARD STAGGER
-
-const serviceCards = document.querySelectorAll(".service");
-
-serviceCards.forEach((card, index) => {
-  card.style.transitionDelay = `${index * 80}ms`;
-});
 
 
 // CLOSE MENU IF PAGE IS NAVIGATED
