@@ -1,377 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Jeremy Forge — Visual Designer & Tech Enthusiast. Forging innovative solutions through social media design, flyers, brochures, branding and UI/UX design.">
-  <meta name="theme-color" content="#F7F7F5">
-
-  <meta property="og:title" content="Jeremy Forge — Visual Designer & Tech Enthusiast">
-  <meta property="og:description" content="Thoughtful visual experiences, meaningful brand identities and interface designs.">
+  <meta name="description" content="Jeremy Forge: social media, flyer, brand identity and UI/UX design by Jeremiah Ogodogu.">
+  <meta property="og:title" content="Jeremy Forge — Visual Designer">
   <meta property="og:type" content="website">
-
+  <title>Jeremy Forge — Visual Designer</title>
   <link rel="icon" type="image/png" href="images/Logo.png">
-
-  <title>Jeremy Forge — Visual Designer & Tech Enthusiast</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="script.js?v=6" defer></script>
 </head>
-
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
+  <header class="header">
     <nav class="nav wrap" aria-label="Main navigation">
-
-      <a class="brand" href="#home">
-        <img src="images/Logo.png" alt="" class="brand-logo">
-        <span class="brand-name">JEREMY <span>FORGE.</span></span>
-      </a>
-
-      <button type="button" class="menu-toggle"
-        aria-label="Toggle navigation"
-        aria-expanded="false"
-        aria-controls="primary-navigation">
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-links" id="primary-navigation">
+      <a class="brand" href="#home"><img src="images/Logo.png" alt="">Jeremy Forge</a>
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      <ul id="menu">
+        <li><a href="#home">Home</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-
-      <a class="nav-cta" href="#contact">LET'S TALK <span aria-hidden="true">↗</span></a>
-
     </nav>
   </header>
 
-
-  <main id="main">
-
-    <!-- HERO -->
+  <main>
     <section class="hero wrap" id="home">
-
-      <div class="hero-copy">
-
-    
-
-        <p class="eyebrow">VISUAL DESIGNER &amp; TECH ENTHUSIAST</p>
-
-        <h1>
-          Ideas shaped<br>
-          into <em>impact.</em>
-        </h1>
-
-        <p class="hero-desc">
-          I'm Jeremiah — the creative mind behind Jeremy Forge.
-          I build thoughtful visual experiences, meaningful brand
-          identities and interface designs that bring ideas to life.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#services">
-            EXPLORE MY SERVICES <span aria-hidden="true">↘</span>
-          </a>
-
-          <a class="btn btn-secondary" href="#contact">
-            GET IN TOUCH <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <p class="hero-note">
-          FORGING INNOVATIVE SOLUTIONS — ONE IDEA AT A TIME.
-        </p>
-
+      <p class="pill"><i></i>Available for freelance projects</p>
+      <h1><span>Turning Creative Ideas Into Meaningful</span> <span class="accent">Designs &amp; Digital Experiences</span></h1>
+      <p class="lead">I'm Jeremiah, a visual designer helping businesses communicate their ideas through social media graphics, flyers, brand identity and UI/UX design.</p>
+      <div class="actions">
+        <a class="btn btn-orange" href="#work">View Projects</a>
+        <a class="btn btn-dark" href="#contact">Contact Me</a>
       </div>
-
-
-      <!-- INTERACTIVE LOGO ARTWORK -->
-      <div class="hero-art" id="hero-art" aria-hidden="true">
-
-        <div class="art-glow"></div>
-        <div class="art-grid"></div>
-
-        <div class="brand-orbit orbit-one"></div>
-        <div class="brand-orbit orbit-two"></div>
-        <div class="brand-orbit orbit-three"></div>
-
-        <div class="orbit-dot dot-one"></div>
-        <div class="orbit-dot dot-two"></div>
-
-        <div class="hero-logo-stage">
-          <div class="logo-halo"></div>
-
-          <img
-            src="images/Logo.png"
-            alt=""
-            class="interactive-logo"
-          >
-        </div>
-
-        <span class="art-label">
-          CREATIVITY / TECHNOLOGY / PURPOSE
-        </span>
-
-      </div>
-
     </section>
 
+    <section class="services" id="services">
+      <h2>What I Do</h2>
+      <div class="slider auto wrap" tabindex="0" aria-label="Services, swipe to see more">
+          <article class="card">
+            <div class="card-top"><h3>Social<br>Media Design</h3><span class="star" aria-hidden="true">✻</span></div>
+            <p>Eye-catching posts and campaign graphics that help your message stand out and stay consistent.</p>
+            <a class="btn btn-orange" href="#social">View Projects</a>
+          </article>
+          <article class="card">
+            <div class="card-top"><h3>Flyer &amp; Brochure<br>Design</h3><span class="star" aria-hidden="true">✻</span></div>
+            <p>Clear, well-organised flyers, brochures and promotional materials for events, products and businesses.</p>
+            <a class="btn btn-orange" href="#flyer">View Projects</a>
+          </article>
+          <article class="card">
+            <div class="card-top"><h3>UI / UX<br>Design</h3><span class="star" aria-hidden="true">✻</span></div>
+            <p>Thoughtful interface designs focused on clarity, usability and purposeful digital experiences.</p>
+            <a class="btn btn-orange" href="https://www.behance.net/jeremyforge/projects" target="_blank" rel="noopener">View Projects</a>
+          </article>
+          <article class="card">
+            <div class="card-top"><h3>Brand<br>Identity</h3><span class="star" aria-hidden="true">✻</span></div>
+            <p>Distinctive visual systems that help brands show their personality with clarity and consistency.</p>
+            <a class="btn btn-orange" href="https://www.behance.net/jeremyforge/projects" target="_blank" rel="noopener">View Projects</a>
+          </article>
+      </div>
+    </section>
 
-    <!-- MARQUEE -->
-    <div class="marquee">
+    <div class="marquee wrap">
       <div class="marquee-track">
-        <div class="marquee-group">
-          <span>SOCIAL MEDIA DESIGN</span><span>✳</span>
-          <span>FLYER DESIGN</span><span>✳</span>
-          <span>BROCHURE DESIGN</span><span>✳</span>
-          <span>BRANDING</span><span>✳</span>
-          <span>UI / UX DESIGN</span><span>✳</span>
-        </div>
-        <div class="marquee-group" aria-hidden="true">
-          <span>SOCIAL MEDIA DESIGN</span><span>✳</span>
-          <span>FLYER DESIGN</span><span>✳</span>
-          <span>BROCHURE DESIGN</span><span>✳</span>
-          <span>BRANDING</span><span>✳</span>
-          <span>UI / UX DESIGN</span><span>✳</span>
-        </div>
+        <div class="marquee-group"><span><span class="star" aria-hidden="true">✻</span>Social Media Design</span><span><span class="star" aria-hidden="true">✻</span>Flyer Design</span><span><span class="star" aria-hidden="true">✻</span>UI/UX Design</span><span><span class="star" aria-hidden="true">✻</span>Brand Identity</span></div>
+        <div class="marquee-group" aria-hidden="true"><span><span class="star" aria-hidden="true">✻</span>Social Media Design</span><span><span class="star" aria-hidden="true">✻</span>Flyer Design</span><span><span class="star" aria-hidden="true">✻</span>UI/UX Design</span><span><span class="star" aria-hidden="true">✻</span>Brand Identity</span></div>
       </div>
     </div>
 
-
-    <!-- SERVICES -->
-    <section class="content-section wrap" id="services">
-
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">WHAT I DO</p>
-          <h2>Creative thinking.<br><em>Practical design.</em></h2>
+    <section class="founder panel wrap reveal" id="about">
+      <div class="founder-inner">
+        <div class="portrait"><img src="images/image-1.png" alt="Jeremiah Ogodogu"></div>
+        <div class="bio">
+          <h2>Meet the Founder</h2>
+          <h3>Jeremiah Ogodogu</h3>
+          <p>I'm a tech enthusiast, creative thinker and the founder of Jeremy Forge. My love for creating artwork and my interest in the digital world led me into graphic design.</p>
+          <p>Today I'm the sole creative mind behind the brand, helping businesses communicate their ideas with curiosity, intention and attention to detail.</p>
         </div>
-
-        <p class="section-intro">
-          From the first sketch to the final screen, I bring ideas
-          together through considered design and a problem-solving
-          mindset.
-        </p>
       </div>
-
-
-      <div class="services-grid">
-
-        <article class="service reveal">
-          <div class="service-top">
-            <span>01 / SERVICE</span>
-            <span class="service-icon" aria-hidden="true">✳</span>
-          </div>
-          <h3>Social Media Design</h3>
-          <p>
-            Eye-catching posts and campaign graphics that help your message stand out and stay consistent.
-          </p>
-          <a class="service-link" href="https://www.behance.net/jeremyforge/services" target="_blank" rel="noopener">
-            VIEW SERVICE <span aria-hidden="true">↗</span>
-          </a>
-        </article>
-
-        <article class="service reveal">
-          <div class="service-top">
-            <span>02 / SERVICE</span>
-            <span class="service-icon" aria-hidden="true">✳</span>
-          </div>
-          <h3>Flyer &amp; Brochure Design</h3>
-          <p>
-            Clear, well-organised flyers, brochures and promotional materials for events, products and businesses.
-          </p>
-          <a class="service-link" href="https://www.behance.net/jeremyforge/services" target="_blank" rel="noopener">
-            VIEW SERVICE <span aria-hidden="true">↗</span>
-          </a>
-        </article>
-
-        <article class="service reveal">
-          <div class="service-top">
-            <span>03 / SERVICE</span>
-            <span class="service-icon" aria-hidden="true">✳</span>
-          </div>
-          <h3>Brand Identity</h3>
-          <p>
-            Distinctive visual systems that help brands communicate their personality with clarity and consistency.
-          </p>
-          <a class="service-link" href="https://www.behance.net/jeremyforge/services" target="_blank" rel="noopener">
-            VIEW SERVICE <span aria-hidden="true">↗</span>
-          </a>
-        </article>
-
-        <article class="service reveal">
-          <div class="service-top">
-            <span>04 / SERVICE</span>
-            <span class="service-icon" aria-hidden="true">✳</span>
-          </div>
-          <h3>UI / UX Design</h3>
-          <p>
-            Thoughtful interface concepts focused on clarity, usability and purposeful digital experiences.
-          </p>
-          <a class="service-link" href="https://www.behance.net/jeremyforge/services" target="_blank" rel="noopener">
-            VIEW SERVICE <span aria-hidden="true">↗</span>
-          </a>
-        </article>
-
-      </div>
-
     </section>
 
-
-    <!-- WORK -->
-    <section class="content-section wrap" id="work">
-
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">MY PROJECTS</p>
-          <h2>Work I've done<br><em>so far.</em></h2>
+    <section class="work wrap" id="work">
+      <h2>Selected Projects</h2>
+      <article class="project reveal" id="social">
+        <h3><span>01.</span> Social Media Design</h3>
+        <p>A real estate social media campaign focused on showcasing architectural excellence, property development and modern living through engaging visuals and consistent brand communication.</p>
+        <div class="slider auto" tabindex="0" aria-label="Social Media Design projects, swipe to see more">
+          <button type="button" class="shot"><img src="images/social%20design/Artboard%201.png" alt="AlderStone post: We bring uniqueness to every project" loading="lazy" draggable="false"></button>
+          <button type="button" class="shot"><img src="images/social%20design/Artboard%201%20copy.png" alt="AlderStone post: Tired of endless construction?" loading="lazy" draggable="false"></button>
+          <button type="button" class="shot"><img src="images/social%20design/Artboard%202.png" alt="AlderStone post: Picture your dream home exterior" loading="lazy" draggable="false"></button>
+          <button type="button" class="shot"><img src="images/social%20design/Artboard%202%20copy.png" alt="AlderStone post: Elevate the quality" loading="lazy" draggable="false"></button>
+          <button type="button" class="shot"><img src="images/social%20design/Artboard%203.png" alt="AlderStone post: Quality always comes first" loading="lazy" draggable="false"></button>
+          <button type="button" class="shot"><img src="images/social%20design/Artboard%203%20copy.png" alt="AlderStone post: Exterior and interior views" loading="lazy" draggable="false"></button>
         </div>
+      </article>
 
-        <p class="section-intro">
-          Browse my design projects on Behance.
-        </p>
-      </div>
+      <article class="project reveal" id="flyer">
+        <h3><span>02.</span> Flyer Design</h3>
+        <p>Creative and visually compelling flyer designs crafted to promote events, products and services through effective visual communication, striking layouts and engaging typography.</p>
+        <div class="slider auto" tabindex="0" aria-label="Flyer Design projects, swipe to see more">
+          <button type="button" class="shot"><img src="images/flyer%20design/flyer-1.jpg" alt="Virtual prayer meeting flyer" loading="lazy" draggable="false"></button>
+          <button type="button" class="shot"><img src="images/flyer%20design/flyer-2.jpg" alt="Atmosphere of healing flyer" loading="lazy" draggable="false"></button>
+          <button type="button" class="shot"><img src="images/flyer%20design/flyer-3.jpg" alt="Premium gadgets flyer" loading="lazy" draggable="false"></button>
+          <button type="button" class="shot"><img src="images/flyer%20design/flyer-4.jpg" alt="Friendly match flyer" loading="lazy" draggable="false"></button>
+          <button type="button" class="shot"><img src="images/flyer%20design/flyer-5.jpg" alt="Swift and reliable exchange flyer" loading="lazy" draggable="false"></button>
+          <button type="button" class="shot"><img src="images/flyer%20design/flyer-6.jpg" alt="SU-TEC solar energy flyer" loading="lazy" draggable="false"></button>
+        </div>
+      </article>
 
-      <a class="btn btn-primary reveal" href="https://www.behance.net/jeremyforge/projects" target="_blank" rel="noopener">
-        VIEW MY PROJECTS <span aria-hidden="true">↗</span>
-      </a>
-
+      <a class="more" href="https://www.behance.net/jeremyforge/projects" target="_blank" rel="noopener"><span><strong>Curious to see more?</strong> Explore Now</span><i aria-hidden="true">↗</i></a>
     </section>
 
-
-    <!-- ABOUT -->
-    <section class="content-section wrap" id="about">
-
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">A LITTLE ABOUT ME</p>
-          <h2>Design is how<br>I <em>think.</em></h2>
-        </div>
+    <section class="contact panel wrap reveal" id="contact">
+      <h2>HAVE A PROJECT IN MIND?</h2>
+      <p>Let's make something matter.</p>
+      <div class="actions">
+        <a class="btn btn-orange" href="https://wa.me/2349163376051" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn btn-light" href="mailto:jeremyforge67@gmail.com">Send an Email</a>
       </div>
-
-
-      <div class="about-layout">
-
-        <div class="about-stamp reveal">
-          <div class="stamp-orbit"></div>
-          <div class="stamp-inner">
-            <img src="images/Logo.png" alt="">
-          </div>
-          <span>FORGING IDEAS</span>
-        </div>
-
-
-        <div class="about-copy reveal">
-
-          <h3>
-            Curiosity drives the process.
-            <em>Purpose shapes the result.</em>
-          </h3>
-
-          <p>
-            I'm Jeremiah, a visual designer and tech enthusiast
-            building my craft across graphic design, branding
-            and UI/UX design. I enjoy exploring how visual
-            communication and technology can work together to
-            solve problems.
-          </p>
-
-          <p>
-            My approach is rooted in curiosity, continuous learning
-            and thoughtful execution. I'm always looking for ways
-            to make ideas clearer, experiences more useful and
-            visual work more meaningful.
-          </p>
-
-          <div class="about-facts">
-
-            <div class="fact">
-              <small>FOCUS</small>
-              <strong>Visual &amp; Digital Design</strong>
-            </div>
-
-            <div class="fact">
-              <small>APPROACH</small>
-              <strong>Curious. Intentional. Iterative.</strong>
-            </div>
-
-            <div class="fact">
-              <small>BASED IN</small>
-              <strong>Nigeria</strong>
-            </div>
-
-            <div class="fact">
-              <small>BRAND PHILOSOPHY</small>
-              <strong>Forging Innovative Solutions</strong>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
+      <p class="details"><a href="mailto:jeremyforge67@gmail.com">jeremyforge67@gmail.com</a><a href="https://wa.me/2349163376051" target="_blank" rel="noopener">+234 916 337 6051</a></p>
     </section>
-
-
-    <!-- CONTACT -->
-    <section class="content-section wrap" id="contact">
-
-      <div class="contact-panel reveal">
-
-        <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
-
-        <h2>
-          Let's make<br>
-          something <em>matter.</em>
-        </h2>
-
-        <p>
-          Have an opportunity, a project or an idea you'd like
-          to explore? I'd love to hear from you.
-        </p>
-
-        <a class="btn contact-btn" href="mailto:jeremyforge67@gmail.com">
-          START A CONVERSATION <span aria-hidden="true">↗</span>
-        </a>
-
-      </div>
-
-    </section>
-
   </main>
 
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner wrap">
-
-      <span>
-        © <span id="year"></span> JEREMY FORGE. ALL RIGHTS RESERVED.
-      </span>
-
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/jeremiah-ogodogu-5b9b58345/" target="_blank" rel="noopener" aria-label="LinkedIn profile">LINKEDIN ↗</a>
-        <a href="https://www.behance.net/jeremyforge" target="_blank" rel="noopener" aria-label="Behance profile">BEHANCE ↗</a>
-        <a href="https://www.instagram.com/jeremy_forge67/" target="_blank" rel="noopener" aria-label="Instagram profile">INSTAGRAM ↗</a>
-      </div>
-
-      <span>FORGING INNOVATIVE SOLUTIONS.</span>
-
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> JEREMY FORGE. ALL RIGHTS RESERVED.</span>
+    <div>
+      <a href="https://www.linkedin.com/in/jeremiah-ogodogu-5b9b58345/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+      <a href="https://www.behance.net/jeremyforge" target="_blank" rel="noopener">BEHANCE ↗</a>
+      <a href="https://www.instagram.com/jeremy_forge67/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
     </div>
+    <span>FORGING INNOVATIVE SOLUTIONS.</span>
   </footer>
 
+  <dialog id="viewer" aria-label="Design preview">
+    <form method="dialog"><button aria-label="Close">✕</button></form>
+    <img alt="">
+  </dialog>
 </body>
 </html>

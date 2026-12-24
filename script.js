@@ -1,147 +1,115 @@
+document.getElementById("year").textContent = new Date().getFullYear();
 
-// =========================================
-// JEREMY FORGE — INTERACTIONS
-// =========================================
+const viewer = document.getElementById("viewer");
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Rows that move on their own and can be swiped or dragged
+document.querySelectorAll(".slider.auto").forEach((row) => {
+  const items = Array.from(row.children);
+  const addCopy = () => items.forEach((item) => {
+    const copy = item.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a, button").forEach((el) => (el.tabIndex = -1));
+    if (copy.matches("button")) copy.tabIndex = -1;
+    row.appendChild(copy);
+  });
+  // length of one full set
+  const setWidth = () => row.children[items.length].offsetLeft - items[0].offsetLeft;
 
-// Lets the CSS hide .reveal elements only when this script is running
+  addCopy();
+  const copies = Math.ceil(window.screen.width / Math.max(setWidth(), 1)) + 2;
+  for (let i = 0; i < copies; i++) addCopy();
+
+  let position = setWidth();
+  row.scrollLeft = position;
+  let hover = false, touching = false, dragging = false, moved = false;
+  let resumeAt = 0, last = 0, startX = 0, startScroll = 0;
+
+  const wait = () => (resumeAt = performance.now() + 2000);
+
+  row.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+  row.addEventListener("pointerleave", () => { hover = false; dragging = false; });
+  row.addEventListener("touchstart", () => (touching = true), { passive: true });
+  ["touchend", "touchcancel"].forEach((n) =>
+    row.addEventListener(n, () => { touching = false; wait(); }));
+  row.addEventListener("wheel", wait, { passive: true });
+
+  // drag with a mouse
+  row.addEventListener("pointerdown", (e) => {
+    moved = false;
+    if (e.pointerType !== "mouse") return;
+    dragging = true;
+    startX = e.clientX;
+    startScroll = row.scrollLeft;
+  });
+  row.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    if (Math.abs(e.clientX - startX) > 5) moved = true;
+    row.scrollLeft = startScroll - (e.clientX - startX);
+  });
+  window.addEventListener("pointerup", () => (dragging = false));
+
+  row.addEventListener("click", (e) => {
+    if (moved) { e.preventDefault(); return; }
+    const shot = e.target.closest(".shot");
+    if (!shot) return;
+    const big = viewer.querySelector("img");
+    big.src = shot.querySelector("img").src;
+    big.alt = shot.querySelector("img").alt;
+    viewer.showModal();
+  });
+
+  function tick(now) {
+    const step = Math.min(now - last, 50) / 1000;
+    last = now;
+    const width = setWidth();
+    const busy = hover || touching || dragging || viewer.open ||
+      row.contains(document.activeElement) || now < resumeAt;
+
+    if (Math.abs(row.scrollLeft - position) > 2) position = row.scrollLeft; // visitor moved it
+    if (!busy) position += step * (calm ? 15 : 40);
+
+    if (!touching && !dragging && width > 0) {
+      if (position >= width * 1.5) { position -= width; row.scrollLeft = position; }
+      else if (position < width * 0.5) { position += width; row.scrollLeft = position; }
+      else if (!busy) row.scrollLeft = position;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+});
+
+// click outside the large image to close it
+viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+
+// sections fade in as you scroll
 if ("IntersectionObserver" in window) {
   document.documentElement.classList.add("js");
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        watcher.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll(".reveal").forEach((el) => watcher.observe(el));
 }
 
+// phone menu (three lines)
+const menuButton = document.querySelector(".menu-btn");
+const menu = document.getElementById("menu");
 
-// FOOTER YEAR
-
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 }
 
-
-// MOBILE NAVIGATION
-
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
-const navItems = document.querySelectorAll(".nav-links a");
-
-function closeMenu() {
-  if (!menuToggle || !navLinks) return;
-
-  navLinks.classList.remove("open");
-  menuToggle.classList.remove("active");
-  menuToggle.setAttribute("aria-expanded", "false");
-}
-
-if (menuToggle && navLinks) {
-
-  menuToggle.addEventListener("click", (event) => {
-    event.stopPropagation();
-
-    const isOpen = navLinks.classList.toggle("open");
-
-    menuToggle.classList.toggle("active", isOpen);
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  navItems.forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  document.addEventListener("click", (event) => {
-    const insideMenu = navLinks.contains(event.target);
-    const insideButton = menuToggle.contains(event.target);
-
-    if (!insideMenu && !insideButton) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && navLinks.classList.contains("open")) {
-      closeMenu();
-      menuToggle.focus();
-    }
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 620) {
-      closeMenu();
-    }
-  });
-}
-
-
-// SCROLL REVEAL
-
-const revealElements = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-
-      entries.forEach((entry) => {
-
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-
-      });
-
-    },
-    {
-      threshold: 0.12,
-      rootMargin: "0px 0px -35px 0px"
-    }
-  );
-
-  revealElements.forEach((element) => {
-    revealObserver.observe(element);
-  });
-
-}
-
-
-// INTERACTIVE HERO LOGO
-
-const heroArt = document.querySelector("#hero-art");
-const logoStage = document.querySelector(".hero-logo-stage");
-
-const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-if (heroArt && logoStage && supportsHover.matches && !reducedMotion.matches) {
-
-  heroArt.addEventListener("mousemove", (event) => {
-
-    const bounds = heroArt.getBoundingClientRect();
-
-    const mouseX = event.clientX - bounds.left;
-    const mouseY = event.clientY - bounds.top;
-
-    const centerX = bounds.width / 2;
-    const centerY = bounds.height / 2;
-
-    const rotateY = ((mouseX - centerX) / centerX) * 10;
-    const rotateX = ((centerY - mouseY) / centerY) * 10;
-
-    logoStage.style.transform =
-      `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`;
-
-  });
-
-  heroArt.addEventListener("mouseleave", () => {
-
-    logoStage.style.transform =
-      "rotateX(0deg) rotateY(0deg) scale(1)";
-
-  });
-
-}
-
-
-// CLOSE MENU IF PAGE IS NAVIGATED
-
-window.addEventListener("pageshow", closeMenu);
+menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+document.addEventListener("click", (event) => {
+  if (!menuButton.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMenu(false);
+});
